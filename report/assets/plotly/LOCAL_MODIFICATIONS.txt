@@ -1,0 +1,5 @@
+2026-11-03: In the bundled 3D axes renderer, use the projected axis direction for the Z-axis title "IR", even though the title is four or fewer characters. This reuses the renderer's existing long-title alignment. No numeric data, projection, tick values or other titles are changed.
+Original condition: this.labels[V].length>4
+Local condition: this.labels[V].length>4||V===2&&this.labels[V]==="IR"
+
+2026-11-03 ANER rename: apply the same projected Z-axis title alignment to "ANER". The prior name had more than four characters and already used this alignment; this prevents the new short name from appearing upside down or overlapping ticks.

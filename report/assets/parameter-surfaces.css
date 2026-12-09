@@ -1,0 +1,49 @@
+/* Parameter comparisons use the available page width without an inner scroller. */
+main{max-width:none;width:calc(100% - 32px);margin:16px auto}
+.content{padding:0 20px 32px}
+.parameter-figure{break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+.parameter-figure .parameter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#edf3f9;border-bottom:1px solid #dce5ee}
+.parameter-figure .parameter-heading h4{border:0;background:none;padding:0;font-size:18px}
+.parameter-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.parameter-figure button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #b6cadc;background:#fff;color:#254b72;border-radius:5px;cursor:pointer}
+.parameter-figure button:focus-visible{outline:3px solid #d3a23e;outline-offset:2px}
+.parameter-samples{display:flex;gap:4px}
+.parameter-samples button[aria-pressed=true]{background:#214d76;border-color:#214d76;color:white}
+.parameter-context{margin:0;padding:9px 16px 0;font-size:14px;color:#536b81;line-height:1.6}
+#monthly .parameter-viewport,#macd .parameter-viewport{min-width:0;width:100%;height:410px;overflow:hidden}
+.parameter-figure .surface-note{margin:0;padding:0 16px 12px;font-size:12px;line-height:1.6}
+.parameter-print{display:none;width:100%;height:auto}
+.parameter-error{padding:24px;color:#7c382c;background:#fff3e8}
+.parameter-figure[data-static=true] .parameter-print{display:block}
+.parameter-figure[data-static=true] .parameter-viewport{display:none}
+@media(max-width:850px){main{width:100%;margin:0}.content{padding:0 12px 24px}.parameter-figure .parameter-heading{padding:10px 12px}.parameter-actions{gap:6px}.parameter-figure button{padding:5px 8px}.parameter-context{padding:8px 12px 0}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:white}main{width:100%;max-width:none;margin:0;border:0}.content{padding:0}
+ .parameter-figure{break-before:page;break-inside:avoid;page-break-inside:avoid;margin:0 0 8px;border-color:#a9bdcd}
+ .parameter-figure .parameter-actions,.parameter-viewport{display:none!important}
+ .parameter-print{display:block!important;width:100%;max-height:155mm;object-fit:contain}
+ .parameter-figure .parameter-heading{padding:6px 12px}
+ .parameter-context,.parameter-figure .surface-note{font-size:10px;line-height:1.4;padding:5px 12px}
+ .parameter-figure,.parameter-print{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@media print{#monthly .family-heading,#macd .family-heading{break-before:page;break-after:avoid}#monthly .family-heading+.parameter-figure,#macd .family-heading+.parameter-figure{break-before:auto}#all-results{break-before:page}#all-results .results-family:first-of-type{break-before:auto}}
+
+/* Keep protocol equations complete without inner scroll containers. */
+#protocol .latex-formula,#protocol .formula,#protocol .math-tex{overflow:visible}
+.parameter-figure{margin:12px 0 16px}
+.parameter-context{padding-top:6px}
+.parameter-figure .surface-note{padding-bottom:8px}
+@media print{.parameter-figure{margin:0 0 8px}}
+
+/* Slightly larger research definitions and chart section text. */
+#protocol table{font-size:14px}
+#protocol td:nth-child(2){line-height:2.05}
+#protocol .metric-definition{margin:0 0 8px}
+#protocol .metric-definition:last-child{margin-bottom:0}
+#daily .family-heading h3,#monthly .family-heading h3,#macd .family-heading h3{font-size:22px}
+@media print{#protocol table{font-size:12px}#protocol td:nth-child(2){line-height:1.8}.parameter-context{font-size:11px}}
+
+/* Keep metric titles aligned in interactive and static chart views. */
+#daily .figure>h4,#monthly .figure>h4,#macd .figure>h4{font-size:18px}

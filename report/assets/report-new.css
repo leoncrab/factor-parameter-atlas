@@ -1,0 +1,28 @@
+.report-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;padding:14px 16px;background:#edf3f9;border:1px solid #d6e2ee;border-radius:7px;color:#254b72;font-size:14px}
+.report-controls select{padding:7px 26px 7px 9px;font:inherit;color:#254b72;border:1px solid #b6cadc;border-radius:5px;background:#fff}
+.report-controls select:focus-visible{outline:3px solid #d3a23e;outline-offset:2px}
+.run-status{font-size:13px;color:#63758a;overflow-wrap:anywhere;margin-top:18px}
+.run-warning{color:#7c382c;padding:8px 12px;background:#fff3e8}
+.run-test-banner{position:sticky;top:0;z-index:10000;margin:0;padding:12px 20px;background:#8d2430;color:white;font-size:18px;text-align:center;font-weight:700}
+#all-results .results-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#all-results .static-results{min-width:620px}
+#daily .daily-parameter-chart{width:100%;min-width:900px;height:auto;display:block}
+#daily .daily-parameter-chart text[data-n="20"]{text-anchor:end;transform:translateX(-2px)}
+#daily .daily-parameter-chart text[data-n="21"]{text-anchor:start;transform:translateX(2px)}
+#daily .chart-scroll{overflow-x:auto}
+.parameter-print:not([src]){display:none!important}
+.parameter-figure[data-static=true] .surface-note{display:block}
+.nav-note{font-size:13px;line-height:1.7;color:#63758a}
+.nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.nav-card{min-width:0;border:1px solid #dce5ef;border-radius:7px;padding:14px 12px;background:#fff}
+.nav-card h3{margin:0 0 8px;font-size:16px;color:#254b72}
+.nav-date-range{font-size:12px;color:#63758a;margin:0 0 14px;min-height:20px}
+.nav-static-chart{display:block;width:100%;height:auto}
+.nav-plot{width:100%;min-width:0;height:330px}
+.nav-plot[hidden],.nav-static[hidden]{display:none!important}
+.nav-unavailable{display:flex;align-items:center;justify-content:center;min-height:240px;color:#8190a0;font-size:14px}
+.nav-controls select{max-width:100%}
+@media(max-width:800px){.nav-grid{grid-template-columns:1fr}}
+@media print{.nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-card{break-inside:avoid}.nav-controls{display:none}.nav-plot .modebar{display:none}}
+@media(max-width:800px){#all-results .results-sample-grid{grid-template-columns:1fr}}
+@media print{.report-controls select{appearance:none;border:0}.report-controls{font-size:11px;padding:5px 8px}.run-test-banner{position:static;font-size:14px}#daily .daily-parameter-chart{min-width:0}#all-results .static-results{min-width:0}}

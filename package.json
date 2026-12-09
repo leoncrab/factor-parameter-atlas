@@ -1,0 +1,8 @@
+{
+  "name": "factor-parameter-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export offline parameter-surface images for the factor report",
+  "engines": {"node": ">=20"},
+  "dependencies": {"playwright": "1.62.1"}
+}
